@@ -1,5 +1,5 @@
 @import "tailwindcss";
-
+ @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap');
 @theme {
   --color-border: hsl(var(--border));
   --color-background: hsl(var(--background));
@@ -19,6 +19,7 @@
   --animate-fade-in-delay-4: fade-in 0.7s ease-out 0.8s forwards;
   --animate-meteor: meteor 5s linear infinite;
 
+ 
   @keyframes float {
     0%,
     100% {
@@ -98,6 +99,7 @@
   body {
     @apply bg-background text-foreground transition-colors duration-300;
     font-feature-settings: "rlig" 1, "calt" 1;
+    font-family: Hack, monospace;
   }
 }
 

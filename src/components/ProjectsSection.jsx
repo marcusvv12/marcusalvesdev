@@ -24,6 +24,30 @@ const projects = [
     image: "/images/projects/project3.jpg",
     tags: ["C#", "SQL Server", "React"],
   },
+  {
+    id: 4,
+    title: "Santo Restauro",
+    description:
+      "System for managing restoration projects of artworks and historical buildings.",
+    image: "/images/projects/project4.jpg",
+    tags: ["Python", "React", "PostgreSQL"],
+  },
+  {
+    id: 5,
+    title: "Beautyzz",
+    description:
+      "System for managing beauty salon operations, including scheduling and customer services.",
+    image: "/images/projects/project5.jpg",
+    tags: ["Node.js", "PostgreSQL"],
+  },
+  {
+    id: 6,
+    title: "SOS Women",
+    description:
+      "Informative system for women's safety with quick emergency contact features.",
+    image: "/images/projects/project6.png",
+    tags: ["HTML/Css", "JavaScript"],
+  },
 ];
 
 export const ProjectsSection = () => {

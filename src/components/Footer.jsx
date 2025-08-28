@@ -9,8 +9,8 @@ export const Footer = () => {
         &copy; {new Date().getFullYear()} Marcus Vinicius Vieira Alves. Copyright reserved.
       </p>
       <a
-        href="#hero"
-        className="p-2 rounded-full bg-primary/10 hover:bg-primary/20 tex t-primary transition-colors"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        className="p-2 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-colors cursor-pointer"
       >
         <ArrowUp size={20} />
       </a>
