@@ -8,6 +8,7 @@ const navItems = [
   { name: "Experience", href: "/timeline" },
   { name: "Projects", href: "/projects" },
   { name: "Skills", href: "/skills" },
+  { name: "Certificates", href: "/certificates" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
   { name: "CV", href: "/cv" }, // se for externo, pode usar <a>

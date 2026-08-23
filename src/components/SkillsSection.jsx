@@ -3,36 +3,39 @@ import { cn } from "@/lib/utils";
 
 const skills = [
   // Frontend
-  { name: "HTML/CSS", level: 70, category: "frontend" },
-  { name: "JavaScript", level: 75, category: "frontend" },
-  { name: "React", level: 75, category: "frontend" },
-  { name: "TypeScript", level: 80, category: "frontend" },
-  { name: "Tailwind CSS", level: 70, category: "frontend" },
-  { name: "Next.js", level: 80, category: "frontend" },
+  { name: "HTML/CSS", level: 85, category: "frontend" },
+  { name: "JavaScript", level: 90, category: "frontend" },
+  { name: "React", level: 100, category: "frontend" },
+  { name: "TypeScript", level: 100, category: "frontend" },
+  { name: "Tailwind CSS", level: 95, category: "frontend" },
+  { name: "Next.js", level: 95, category: "frontend" },
+  { name: "Angular", level: 90, category: "frontend" },
 
   // Backend
   { name: "Node.js", level: 85, category: "backend" },
   { name: "C#", level: 100, category: "backend" },
-  { name: "Php", level: 90, category: "backend" },
+  { name: "Php", level: 100, category: "backend" },
+  { name: "Laravel", level: 90, category: "backend" },
   { name: "Java", level: 100, category: "backend" },
-  { name: "MySQl", level: 95, category: "backend" },
-  { name: "C", level: 90, category: "backend" },
+  { name: "MySQl", level: 100, category: "backend" },
+  { name: "SQL Server", level: 100, category: "backend" },
+  { name: "C", level: 100, category: "backend" },
   { name: "C++", level: 75, category: "backend" },
-  { name: "Delph", level: 60, category: "backend" },
-  { name: "Python", level: 70, category: "backend" },
+  { name: "Delph", level: 70, category: "backend" },
+  { name: "Python", level: 85, category: "backend" },
 
   // Tools
-  { name: "Git/GitHub", level: 95, category: "tools" },
-  { name: "Visual Studio 2019", level: 95, category: "tools" },
-  { name: "Figma", level: 60, category: "tools" },
-  { name: "VS Code", level: 95, category: "tools" },
-  { name: "SQL Management", level: 95, category: "tools" },
+  { name: "Git/GitHub", level: 100, category: "tools" },
+  { name: "Visual Studio ", level: 100, category: "tools" },
+  { name: "Figma", level: 80, category: "tools" },
+  { name: "VS Code", level: 100, category: "tools" },
+  { name: "SQL Management", level: 100, category: "tools" },
 
   // Languages
   { name: "English", level: 100, category: "languages" },
   { name: "Portuguese", level: 100, category: "languages" },
   { name: "Spanish", level: 75, category: "languages" },
-  { name: "French", level: 30, category: "languages" },
+  { name: "French", level: 40, category: "languages" },
 ];
 
 const categories = ["all", "frontend", "backend", "tools", "languages"];

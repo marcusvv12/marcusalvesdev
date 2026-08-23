@@ -48,6 +48,23 @@ const projects = [
     image: "/images/projects/project6.png",
     tags: ["HTML/Css", "JavaScript"],
   },
+  {
+    id: 7,
+    title: "38a0",
+    description:
+      "Personal football game project. Check it out at 38a0.com.br.",
+    image: "/images/projects/project7.png",
+    tags: ["React", "Next.Js"],
+    link: "https://38a0.com.br",
+  },
+   {
+    id: 8,
+    title: "FPStats",
+    description:
+      "Website that generates data and statistics on football players, teams, and championships for analysis.",
+    image: "/images/projects/project8.png",
+    tags: ["Angular", "Flutter", "Python"],
+  },
 ];
 
 export const ProjectsSection = () => {
@@ -93,7 +110,16 @@ export const ProjectsSection = () => {
                 </p>
                 <div className="flex justify-between items-center">
                   <div className="flex space-x-3">
-                    
+                    {project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-sm text-primary hover:underline"
+                      >
+                        Visit site <ExternalLink size={14} />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
