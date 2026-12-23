@@ -19,34 +19,54 @@ import {
   Calendar,
 } from "lucide-react";
 import TechBadge from "./TechBadge";
+import { useLanguage } from "@/i18n/useLanguage";
 
 // Sourced from Marcus Alves' resume (CERTIFICATIONS section).
+// Text fields are { en, pt } pairs, read through useLanguage().t.
 // `image` can point to a scan/photo of the certificate
 // (e.g. "/images/certificates/react.png"); leave it null to fall back to the
 // animated medal icon.
 const certificates = [
   {
     id: 1,
-    title: "IT Technologist Certificate",
+    title: {
+      en: "IT Technologist Certificate",
+      pt: "Certificado de Técnico em Informática",
+    },
     issuer: "Colégio e Faculdade COTEMIG",
     date: "2022",
     category: "general",
     image: null,
     credentialUrl: "",
-    description: "Technical qualification in Information Technology.",
-    skills: ["IT", "Systems Administration"],
+    description: {
+      en: "Technical qualification in Information Technology.",
+      pt: "Qualificação técnica em Tecnologia da Informação.",
+    },
+    skills: [
+      { en: "IT", pt: "TI" },
+      { en: "Systems Administration", pt: "Administração de Sistemas" },
+    ],
   },
   {
     id: 2,
-    title: "International College Program Completion Certificate",
+    title: {
+      en: "International College Program Completion Certificate",
+      pt: "Certificado de Conclusão do International College Program",
+    },
     issuer: "Walt Disney World",
     date: "2025",
     category: "general",
     image: "/images/certificados/certificadoDisney.png",
     credentialUrl: "",
-    description:
-      "Official certificate of completion for the Disney international work-exchange program.",
-    skills: ["Communication", "Teamwork", "Customer Service"],
+    description: {
+      en: "Official certificate of completion for the Disney international work-exchange program.",
+      pt: "Certificado oficial de conclusão do programa de intercâmbio cultural e de trabalho da Disney.",
+    },
+    skills: [
+      { en: "Communication", pt: "Comunicação" },
+      { en: "Teamwork", pt: "Trabalho em Equipe" },
+      { en: "Customer Service", pt: "Atendimento ao Cliente" },
+    ],
   },
   {
     id: 3,
@@ -56,20 +76,27 @@ const certificates = [
     category: "development",
     image: "/images/certificados/certificadoReact.jpg",
     credentialUrl: "",
-    description:
-      "Modern front-end development with React 19 and Next.js 15, including component architecture and server-side rendering.",
+    description: {
+      en: "Modern front-end development with React 19 and Next.js 15, including component architecture and server-side rendering.",
+      pt: "Desenvolvimento front-end moderno com React 19 e Next.js 15, incluindo arquitetura de componentes e renderização no servidor.",
+    },
     skills: ["React", "Next.js"],
   },
   {
     id: 4,
-    title: "Complete C# Development Course",
+    title: {
+      en: "Complete C# Development Course",
+      pt: "Curso Completo de Desenvolvimento C#",
+    },
     issuer: "",
     date: "2025",
     category: "development",
     image: "/images/certificados/certificadoC.png",
     credentialUrl: "",
-    description:
-      "Object-oriented programming, .NET fundamentals, and building robust back-end applications in C#.",
+    description: {
+      en: "Object-oriented programming, .NET fundamentals, and building robust back-end applications in C#.",
+      pt: "Programação orientada a objetos, fundamentos de .NET e desenvolvimento de aplicações back-end robustas em C#.",
+    },
     skills: ["C#", ".NET"],
   },
   {
@@ -80,17 +107,19 @@ const certificates = [
     category: "data",
     image: "/images/certificados/certificadoSql.png",
     credentialUrl: "",
-    description:
-      "Advanced database development with SQL and T-SQL, including queries, stored procedures, and performance optimization.",
+    description: {
+      en: "Advanced database development with SQL and T-SQL, including queries, stored procedures, and performance optimization.",
+      pt: "Desenvolvimento avançado de banco de dados com SQL e T-SQL, incluindo consultas, stored procedures e otimização de desempenho.",
+    },
     skills: ["SQL Server", "T-SQL"],
   },
 ];
 
 const categoryConfig = {
-  all: { label: "All", icon: Sparkles },
-  development: { label: "Development", icon: Code2 },
-  data: { label: "Data", icon: Database },
-  general: { label: "General", icon: GraduationCap },
+  all: { label: { en: "All", pt: "Todos" }, icon: Sparkles },
+  development: { label: { en: "Development", pt: "Desenvolvimento" }, icon: Code2 },
+  data: { label: { en: "Data", pt: "Dados" }, icon: Database },
+  general: { label: { en: "General", pt: "Geral" }, icon: GraduationCap },
 };
 
 const categories = Object.keys(categoryConfig);
@@ -105,6 +134,7 @@ const CertificateMedal = ({ Icon }) => (
 );
 
 const CertificateCard = ({ cert, onOpen }) => {
+  const { t } = useLanguage();
   const cardRef = useRef(null);
   const mouseX = useMotionValue(0.5);
   const mouseY = useMotionValue(0.5);
@@ -166,7 +196,7 @@ const CertificateCard = ({ cert, onOpen }) => {
               className="truncate text-lg font-bold leading-tight"
               style={{ fontFamily: "'Orbitron', sans-serif" }}
             >
-              {cert.title}
+              {t(cert.title)}
             </h3>
             {cert.issuer && (
               <p className="mt-1 text-sm text-muted-foreground">
@@ -186,7 +216,7 @@ const CertificateCard = ({ cert, onOpen }) => {
           className="relative mt-4 line-clamp-2 text-sm text-muted-foreground"
           style={{ transform: "translateZ(20px)" }}
         >
-          {cert.description}
+          {t(cert.description)}
         </p>
 
         <div
@@ -194,10 +224,10 @@ const CertificateCard = ({ cert, onOpen }) => {
           style={{ transform: "translateZ(20px)" }}
         >
           <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium capitalize text-primary">
-            {categoryConfig[cert.category]?.label ?? cert.category}
+            {t(categoryConfig[cert.category]?.label) ?? cert.category}
           </span>
           <span className="text-xs font-medium text-primary opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            View certificate &rarr;
+            {t({ en: "View certificate", pt: "Ver certificado" })} &rarr;
           </span>
         </div>
       </motion.div>
@@ -206,6 +236,7 @@ const CertificateCard = ({ cert, onOpen }) => {
 };
 
 const CertificateModal = ({ cert, onClose }) => {
+  const { t } = useLanguage();
   if (!cert) return null;
   const Icon = categoryConfig[cert.category]?.icon ?? Award;
 
@@ -227,7 +258,7 @@ const CertificateModal = ({ cert, onClose }) => {
       >
         <button
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t({ en: "Close", pt: "Fechar" })}
           className="absolute right-4 top-4 rounded-full p-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
         >
           <X size={20} />
@@ -237,7 +268,7 @@ const CertificateModal = ({ cert, onClose }) => {
           <div className="relative mb-6 overflow-hidden rounded-xl border border-primary/30 shadow-[0_0_40px_rgba(139,92,246,0.25)]">
             <motion.img
               src={cert.image}
-              alt={cert.title}
+              alt={t(cert.title)}
               className="w-full object-cover"
               initial={{ opacity: 0, scale: 1.08, filter: "blur(16px)" }}
               animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
@@ -260,7 +291,7 @@ const CertificateModal = ({ cert, onClose }) => {
               className="absolute left-3 top-3 flex items-center gap-1 rounded-full bg-background/80 px-2.5 py-1 text-[11px] font-medium text-primary backdrop-blur-sm"
             >
               <BadgeCheck size={12} />
-              Certificate
+              {t({ en: "Certificate", pt: "Certificado" })}
             </motion.div>
           </div>
         ) : (
@@ -278,7 +309,7 @@ const CertificateModal = ({ cert, onClose }) => {
           className="text-center text-2xl font-bold"
           style={{ fontFamily: "'Orbitron', sans-serif" }}
         >
-          {cert.title}
+          {t(cert.title)}
         </h3>
         {(cert.issuer || cert.date) && (
           <p className="mt-1 text-center text-muted-foreground">
@@ -287,13 +318,13 @@ const CertificateModal = ({ cert, onClose }) => {
         )}
 
         <p className="mt-6 text-center text-sm text-muted-foreground">
-          {cert.description}
+          {t(cert.description)}
         </p>
 
         {cert.skills?.length > 0 && (
           <div className="mt-6 flex flex-wrap justify-center gap-2">
             {cert.skills.map((skill) => (
-              <TechBadge tech={skill} key={skill} />
+              <TechBadge tech={t(skill)} key={t(skill)} />
             ))}
           </div>
         )}
@@ -306,7 +337,8 @@ const CertificateModal = ({ cert, onClose }) => {
               rel="noopener noreferrer"
               className="cosmic-button flex items-center gap-2"
             >
-              Verify Credential <ExternalLink size={16} />
+              {t({ en: "Verify Credential", pt: "Verificar Credencial" })}{" "}
+              <ExternalLink size={16} />
             </a>
           </div>
         )}
@@ -316,6 +348,7 @@ const CertificateModal = ({ cert, onClose }) => {
 };
 
 export const CertificatesSection = () => {
+  const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState("all");
   const [selected, setSelected] = useState(null);
 
@@ -330,12 +363,17 @@ export const CertificatesSection = () => {
           className="mb-4 text-center text-3xl font-bold md:text-4xl"
           style={{ fontFamily: "'Orbitron', sans-serif" }}
         >
-          My <span className="text-primary text-glow">Certificates</span>
+          {t({ en: "My", pt: "Meus" })}{" "}
+          <span className="text-primary text-glow">
+            {t({ en: "Certificates", pt: "Certificados" })}
+          </span>
         </h2>
 
         <p className="mx-auto mb-12 max-w-2xl text-center text-muted-foreground">
-          A collection of courses and certifications I've earned along the
-          way. Hover a badge to inspect it, click to see the full details.
+          {t({
+            en: "A collection of courses and certifications I've earned along the way. Hover a badge to inspect it, click to see the full details.",
+            pt: "Uma coleção de cursos e certificações que conquistei pelo caminho. Passe o mouse sobre um card para inspecioná-lo e clique para ver todos os detalhes.",
+          })}
         </p>
 
         <div className="mb-12 flex flex-wrap justify-center gap-3">
@@ -353,7 +391,7 @@ export const CertificatesSection = () => {
                 }`}
               >
                 <Icon size={14} />
-                {label}
+                {t(label)}
               </button>
             );
           })}
@@ -367,7 +405,7 @@ export const CertificatesSection = () => {
 
         {filtered.length === 0 && (
           <p className="mt-12 text-center text-muted-foreground">
-            No certificates in this category yet.
+            {t({ en: "No certificates in this category yet.", pt: "Ainda não há certificados nesta categoria." })}
           </p>
         )}
       </div>

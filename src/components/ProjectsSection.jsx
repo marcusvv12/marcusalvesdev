@@ -1,139 +1,150 @@
-import { ArrowRight, ExternalLink, Github } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Radio } from "lucide-react";
+import { projects } from "../data/projects";
+import { useLanguage } from "@/i18n/useLanguage";
 
-const projects = [
-  {
-    id: 1,
-    title: "90 ERP Desktop",
-    description: "ERP system for construction and engineering companies, I helped developing new features and maintaining the system.",
-    image: "/images/projects/project1.jpg",
-    tags: ["C#", "SQL Server"],
-  },
-  {
-    id: 2,
-    title: "Sextou!",
-    description:
-      "Platform for ticket sales, resale, and event management with secure transactions and attendee tracking.",
-    image: "/images/projects/project2.jpg",
-    tags: ["HTML", "Node.js", "PostgreSQL"],
-  },
-  {
-    id: 3,
-    title: "90 ERP Web",
-    description:
-      "ERP system for construction and engineering companies, currently under development.",
-    image: "/images/projects/project3.jpg",
-    tags: ["C#", "SQL Server", "React"],
-  },
-  {
-    id: 4,
-    title: "Santo Restauro",
-    description:
-      "System for managing restoration projects of artworks and historical buildings.",
-    image: "/images/projects/project4.jpg",
-    tags: ["Python", "React", "PostgreSQL"],
-  },
-  {
-    id: 5,
-    title: "Beautyzz",
-    description:
-      "System for managing beauty salon operations, including scheduling and customer services.",
-    image: "/images/projects/project5.jpg",
-    tags: ["Node.js", "PostgreSQL"],
-  },
-  {
-    id: 6,
-    title: "SOS Women",
-    description:
-      "Informative system for women's safety with quick emergency contact features.",
-    image: "/images/projects/project6.png",
-    tags: ["HTML/Css", "JavaScript"],
-  },
-  {
-    id: 7,
-    title: "38a0",
-    description:
-      "Personal football game project. Check it out at 38a0.com.br.",
-    image: "/images/projects/project7.png",
-    tags: ["React", "Next.Js"],
-    link: "https://38a0.com.br",
-  },
-   {
-    id: 8,
-    title: "FPStats",
-    description:
-      "Website that generates data and statistics on football players, teams, and championships for analysis.",
-    image: "/images/projects/project8.png",
-    tags: ["Angular", "Flutter", "Python"],
-  },
-];
+const ORBITRON = { fontFamily: "'Orbitron', sans-serif" };
 
-export const ProjectsSection = () => {
+const ProjectTile = ({ project, index }) => {
+  const { t } = useLanguage();
+  // the whole tile is the link when the project has one
+  const Wrapper = project.link ? "a" : "div";
+  const linkProps = project.link
+    ? { href: project.link, target: "_blank", rel: "noopener noreferrer" }
+    : {};
+
   return (
-    <section id="projects" className="py-24 px-4 relative">
-      <div className="container mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-          {" "}
-          Featured <span className="text-primary"> Projects </span>
-        </h2>
+    <Wrapper
+      {...linkProps}
+      className={`group relative block overflow-hidden rounded-2xl border border-border bg-card transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_20px_60px_-20px_rgba(139,92,246,0.55)] ${
+        project.featured
+          ? "h-[340px] sm:h-[380px] lg:col-span-3 lg:h-[430px]"
+          : "h-[300px] lg:col-span-2 lg:h-[330px]"
+      }`}
+    >
+      {/* Screenshot */}
+      <img
+        src={project.image}
+        alt={project.title}
+        loading="lazy"
+        className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-[900ms] ease-out group-hover:scale-105"
+      />
 
-        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Here are some of my recent projects. Each project was carefully
-          crafted with attention to detail, performance, and user experience.
-        </p>
+      {/* Readability veil — lifts a little on hover so the screenshot shows through */}
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/85 to-background/30 transition-opacity duration-500 group-hover:opacity-90" />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, key) => (
-            <div
-              key={key}
-              className="group bg-card rounded-lg overflow-hidden shadow-xs card-hover"
+      {/* Scan sweep */}
+      <div className="pointer-events-none absolute inset-x-0 -top-1/2 h-1/2 bg-gradient-to-b from-transparent via-primary/20 to-transparent transition-transform duration-[1400ms] ease-out group-hover:translate-y-[300%]" />
+
+      {/* HUD corner brackets */}
+      <span className="pointer-events-none absolute left-3 top-3 h-5 w-5 border-l border-t border-primary/0 transition-colors duration-500 group-hover:border-primary/70" />
+      <span className="pointer-events-none absolute right-3 top-3 h-5 w-5 border-r border-t border-primary/0 transition-colors duration-500 group-hover:border-primary/70" />
+      <span className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 border-b border-l border-primary/0 transition-colors duration-500 group-hover:border-primary/70" />
+      <span className="pointer-events-none absolute bottom-3 right-3 h-5 w-5 border-b border-r border-primary/0 transition-colors duration-500 group-hover:border-primary/70" />
+
+      {/* Index */}
+      <span
+        style={ORBITRON}
+        className="absolute right-5 top-5 text-xs font-bold tracking-widest text-foreground/30 transition-colors duration-500 group-hover:text-primary/70"
+      >
+        {String(index + 1).padStart(2, "0")}
+      </span>
+
+      {/* Live badge, only where there really is a live URL */}
+      {project.link && (
+        <span className="absolute left-5 top-5 flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-medium uppercase tracking-widest text-emerald-300 backdrop-blur-sm">
+          <Radio size={10} />
+          {t({ en: "Live", pt: "No ar" })}
+        </span>
+      )}
+
+      {/* Content */}
+      <div className="relative flex h-full flex-col justify-end p-6">
+        <div className="mb-3 flex flex-wrap gap-2">
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full border border-primary/25 bg-primary/5 px-2.5 py-1 text-[11px] text-foreground/70 backdrop-blur-sm"
             >
-              <div className="h-48 overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-              </div>
-
-              <div className="p-6">
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map((tag) => (
-                    <span className="px-2 py-1 text-xs font-medium border rounded-full bg-secondary text-secondary-foreground">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <h3 className="text-xl font-semibold mb-1"> {project.title}</h3>
-                <p className="text-muted-foreground text-sm mb-4">
-                  {project.description}
-                </p>
-                <div className="flex justify-between items-center">
-                  <div className="flex space-x-3">
-                    {project.link && (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-sm text-primary hover:underline"
-                      >
-                        Visit site <ExternalLink size={14} />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
+              {tag}
+            </span>
           ))}
         </div>
 
-        <div className="text-center mt-12">
+        <h3
+          style={ORBITRON}
+          className={`font-bold leading-tight transition-colors duration-300 group-hover:text-primary ${
+            project.featured ? "text-2xl lg:text-3xl" : "text-xl"
+          }`}
+        >
+          {project.title}
+        </h3>
+
+        {/* visible by default on touch, revealed on hover on desktop */}
+        <div className="mt-0 max-h-40 overflow-hidden opacity-100 transition-all duration-500 md:mt-0 md:max-h-0 md:opacity-0 md:group-hover:mt-3 md:group-hover:max-h-40 md:group-hover:opacity-100">
+          <p className="pt-3 text-sm leading-relaxed text-foreground/70 md:pt-0">
+            {t(project.description)}
+          </p>
+
+          {project.link && (
+            <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+              {t({ en: "Visit site", pt: "Visitar site" })}
+              <ArrowUpRight
+                size={15}
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </span>
+          )}
+        </div>
+      </div>
+    </Wrapper>
+  );
+};
+
+export const ProjectsSection = () => {
+  const { t } = useLanguage();
+
+  return (
+    <section id="projects" className="relative px-4 py-24">
+      <div className="container mx-auto max-w-6xl">
+        <p
+          style={ORBITRON}
+          className="text-center text-[11px] font-medium uppercase tracking-[0.3em] text-primary"
+        >
+          {t({ en: "Selected work", pt: "Trabalhos selecionados" })}
+        </p>
+
+        <h2
+          style={ORBITRON}
+          className="mt-5 text-center text-3xl font-black md:text-5xl"
+        >
+          {t({ en: "Featured", pt: "Projetos em" })}{" "}
+          <span className="text-primary text-glow">
+            {t({ en: "Projects", pt: "Destaque" })}
+          </span>
+        </h2>
+
+        <p className="mx-auto mt-6 mb-14 max-w-2xl text-center text-sm leading-relaxed text-foreground/70 md:text-base">
+          {t({
+            en: "Systems I have built and shipped — from ERPs used by engineering companies to personal projects born out of curiosity. Hover a panel to open its file.",
+            pt: "Sistemas que construí e coloquei no ar — de ERPs usados por empresas de engenharia a projetos pessoais nascidos da curiosidade. Passe o mouse sobre um painel para abrir sua ficha.",
+          })}
+        </p>
+
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
+          {projects.map((project, index) => (
+            <ProjectTile key={project.id} project={project} index={index} />
+          ))}
+        </div>
+
+        <div className="mt-14 text-center">
           <a
-            className="cosmic-button w-fit flex items-center mx-auto gap-2"
+            className="cosmic-button mx-auto flex w-fit items-center gap-2"
             target="_blank"
+            rel="noopener noreferrer"
             href="https://github.com/marcusvv12"
           >
-            Check My Github <ArrowRight size={16} />
+            {t({ en: "Check My GitHub", pt: "Veja meu GitHub" })}{" "}
+            <ArrowRight size={16} />
           </a>
         </div>
       </div>

@@ -9,10 +9,11 @@ import { Contact } from "./pages/Contact";
 import { Projects } from "./pages/Projects";
 import { Certificates } from "./pages/Certificates";
 import { Toaster } from "@/components/ui/toaster";
+import { LanguageProvider } from "@/i18n/LanguageProvider";
 
 function App() {
   return (
-    <>
+    <LanguageProvider>
       <Toaster />
       <BrowserRouter>
         <Routes>
@@ -27,7 +28,7 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
-    </>
+    </LanguageProvider>
   );
 }
 
